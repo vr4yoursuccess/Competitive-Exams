@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR4... | Competitive Exam Trainer</title>
+    <meta name="description" content="VR4... - Voluntary Recognition 4 Your Carrier. Premium Mock Test platform and coaching for Bank, SSC, and CAT exams.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Decorators -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Header & Navigation -->
+    <header class="header">
+        <div class="logo-container">
+            <img src="logo.png" alt="VR4 Logo" class="logo-image">
+            <div class="logo-text-wrapper">
+                <h1 class="main-headline">VR4...</h1>
+                <span class="stylish-subtext">Voluntary Recognition 4 Your Carrier</span>
+            </div>
+        </div>
+        
+        <nav class="nav-bar">
+            <!-- Link boxes as requested -->
+            <a href="#home" class="nav-link active" id="nav-home">Home</a>
+            <a href="#exams" class="nav-link" id="nav-exams">Competitive Exams</a>
+            
+            <!-- FULL TEST Dropdown Link Box -->
+            <div class="nav-dropdown" id="nav-full-tests">
+                <a href="#full-tests" class="nav-link dropdown-trigger">FULL TEST <i class="fas fa-chevron-down"></i></a>
+                <!-- Level 2 Dropdown (Exams) -->
+                <div class="dropdown-menu">
+                    <div class="dropdown-item has-submenu" data-category="bank">
+                        <span>Bank Exams</span> <i class="fas fa-chevron-right"></i>
+                        <!-- Level 3 Submenu (5 Tests) -->
+                        <div class="submenu">
+                            <div class="submenu-item" data-test="bank-ft-1">
+                                <span>Bank Full Test 1</span>
+                                <!-- Level 4 Details Panel (Start & Analysis) -->
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('Bank Full Test 1')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('Bank Full Test 1')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="bank-ft-2">
+                                <span>Bank Full Test 2</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('Bank Full Test 2')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('Bank Full Test 2')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="bank-ft-3">
+                                <span>Bank Full Test 3</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('Bank Full Test 3')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('Bank Full Test 3')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="bank-ft-4">
+                                <span>Bank Full Test 4</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('Bank Full Test 4')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('Bank Full Test 4')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="bank-ft-5">
+                                <span>Bank Full Test 5</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('Bank Full Test 5')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('Bank Full Test 5')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdown-item has-submenu" data-category="ssc">
+                        <span>SSC Exams</span> <i class="fas fa-chevron-right"></i>
+                        <!-- Level 3 Submenu -->
+                        <div class="submenu">
+                            <div class="submenu-item" data-test="ssc-ft-1">
+                                <span>SSC Full Test 1</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('SSC Full Test 1')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('SSC Full Test 1')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="ssc-ft-2">
+                                <span>SSC Full Test 2</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('SSC Full Test 2')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('SSC Full Test 2')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="ssc-ft-3">
+                                <span>SSC Full Test 3</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('SSC Full Test 3')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('SSC Full Test 3')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="ssc-ft-4">
+                                <span>SSC Full Test 4</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('SSC Full Test 4')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('SSC Full Test 4')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="ssc-ft-5">
+                                <span>SSC Full Test 5</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('SSC Full Test 5')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('SSC Full Test 5')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdown-item has-submenu" data-category="cat">
+                        <span>CAT Exam</span> <i class="fas fa-chevron-right"></i>
+                        <!-- Level 3 Submenu -->
+                        <div class="submenu">
+                            <div class="submenu-item" data-test="cat-ft-1">
+                                <span>CAT Full Test 1</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('CAT Full Test 1')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('CAT Full Test 1')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="cat-ft-2">
+                                <span>CAT Full Test 2</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('CAT Full Test 2')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('CAT Full Test 2')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="cat-ft-3">
+                                <span>CAT Full Test 3</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('CAT Full Test 3')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('CAT Full Test 3')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="cat-ft-4">
+                                <span>CAT Full Test 4</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('CAT Full Test 4')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('CAT Full Test 4')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="cat-ft-5">
+                                <span>CAT Full Test 5</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('CAT Full Test 5')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('CAT Full Test 5')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SESSION TEST Dropdown Link Box -->
+            <div class="nav-dropdown" id="nav-session-tests">
+                <a href="#session-tests" class="nav-link dropdown-trigger">SESSION TEST <i class="fas fa-chevron-down"></i></a>
+                <!-- Level 2 Dropdown (Exams) -->
+                <div class="dropdown-menu">
+                    <div class="dropdown-item has-submenu" data-category="bank">
+                        <span>Bank Sessions</span> <i class="fas fa-chevron-right"></i>
+                        <!-- Level 3 Submenu (5 Tests) -->
+                        <div class="submenu">
+                            <div class="submenu-item" data-test="bank-st-1">
+                                <span>Quantitative Aptitude</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('Bank Sectional 1 - Quant')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('Bank Sectional 1 - Quant')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="bank-st-2">
+                                <span>Reasoning Ability</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('Bank Sectional 2 - Reasoning')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('Bank Sectional 2 - Reasoning')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="bank-st-3">
+                                <span>English Language</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('Bank Sectional 3 - English')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('Bank Sectional 3 - English')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="bank-st-4">
+                                <span>General Awareness</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('Bank Sectional 4 - GK')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('Bank Sectional 4 - GK')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="bank-st-5">
+                                <span>Computer Knowledge</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('Bank Sectional 5 - Computer')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('Bank Sectional 5 - Computer')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdown-item has-submenu" data-category="ssc">
+                        <span>SSC Sessions</span> <i class="fas fa-chevron-right"></i>
+                        <!-- Level 3 Submenu -->
+                        <div class="submenu">
+                            <div class="submenu-item" data-test="ssc-st-1">
+                                <span>General Intelligence</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('SSC Sectional 1 - Reasoning')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('SSC Sectional 1 - Reasoning')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="ssc-st-2">
+                                <span>General Awareness</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('SSC Sectional 2 - GK')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('SSC Sectional 2 - GK')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="ssc-st-3">
+                                <span>Quantitative Aptitude</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('SSC Sectional 3 - Quant')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('SSC Sectional 3 - Quant')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="ssc-st-4">
+                                <span>English Comprehension</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('SSC Sectional 4 - English')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('SSC Sectional 4 - English')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="ssc-st-5">
+                                <span>Data Entry Speed Test</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('SSC Sectional 5 - Typing')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('SSC Sectional 5 - Typing')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdown-item has-submenu" data-category="cat">
+                        <span>CAT Sessions</span> <i class="fas fa-chevron-right"></i>
+                        <!-- Level 3 Submenu -->
+                        <div class="submenu">
+                            <div class="submenu-item" data-test="cat-st-1">
+                                <span>Verbal Ability (VARC)</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('CAT Sectional 1 - VARC')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('CAT Sectional 1 - VARC')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="cat-st-2">
+                                <span>Data Interpretation (DILR)</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('CAT Sectional 2 - DILR')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('CAT Sectional 2 - DILR')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="cat-st-3">
+                                <span>Quantitative Ability (QA)</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('CAT Sectional 3 - QA')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('CAT Sectional 3 - QA')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="cat-st-4">
+                                <span>Algebra & Functions</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('CAT Sectional 4 - Algebra')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('CAT Sectional 4 - Algebra')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                            <div class="submenu-item" data-test="cat-st-5">
+                                <span>Geometry & Mensuration</span>
+                                <div class="test-action-panel">
+                                    <button class="btn-action start-btn" onclick="startTest('CAT Sectional 5 - Geometry')"><i class="fas fa-play"></i> Start</button>
+                                    <button class="btn-action analysis-btn" onclick="viewAnalysis('CAT Sectional 5 - Geometry')"><i class="fas fa-chart-bar"></i> Analysis</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Link Box -->
+            <a href="#login" class="nav-link" id="nav-login">Login</a>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+        
+        <!-- ================= HOME SECTION ================= -->
+        <section id="home-section" class="content-section active">
+            <div class="hero-container">
+                <div class="hero-text">
+                    <h2 class="hero-title">Elevate Your Career with <span class="highlight">VR4...</span></h2>
+                    <p class="hero-desc">
+                        Voluntary Recognition 4 Your Carrier is a premium online coaching institution designed specifically to help aspiring candidates crack high-stakes competitive examinations. Our rigorous, customized training workflows empower you to achieve excellence.
+                    </p>
+                    <div class="hero-features">
+                        <div class="feat-card">
+                            <div class="feat-icon"><i class="fas fa-award"></i></div>
+                            <h3>Expert Mentors</h3>
+                            <p>Learn shortcut techniques and high-accuracy methods from top exam toppers.</p>
+                        </div>
+                        <div class="feat-card">
+                            <div class="feat-icon"><i class="fas fa-file-alt"></i></div>
+                            <h3>Adaptive Mock Tests</h3>
+                            <p>Experience real examination patterns with instant evaluation and feedback.</p>
+                        </div>
+                        <div class="feat-card">
+                            <div class="feat-icon"><i class="fas fa-chart-line"></i></div>
+                            <h3>Deep Analytics</h3>
+                            <p>Track your score metrics, percentile trends, and identify exact weak areas.</p>
+                        </div>
+                    </div>
+                    <div class="cta-actions">
+                        <button class="btn btn-primary" onclick="showSection('exams')">Explore Exams <i class="fas fa-arrow-right"></i></button>
+                        <button class="btn btn-secondary" onclick="showInteractiveMenuTip()">Try a Demo Test</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="glass-dashboard-mock">
+                        <div class="mock-header">
+                            <span class="mock-dot red"></span>
+                            <span class="mock-dot yellow"></span>
+                            <span class="mock-dot green"></span>
+                            <span class="mock-title">VR4... Mock Dashboard</span>
+                        </div>
+                        <div class="mock-body">
+                            <div class="mock-metric-row">
+                                <div class="mock-metric">
+                                    <span class="metric-label">Overall Accuracy</span>
+                                    <span class="metric-val">87.5%</span>
+                                    <div class="progress-bar"><div class="progress-fill" style="width: 87.5%"></div></div>
+                                </div>
+                                <div class="mock-metric">
+                                    <span class="metric-label">All-India Rank</span>
+                                    <span class="metric-val">#42</span>
+                                    <span class="metric-subtext">out of 18,450 candidates</span>
+                                </div>
+                            </div>
+                            <div class="mock-chart-container">
+                                <span class="chart-title">Performance Trend (Last 5 Full Tests)</span>
+                                <div class="simple-bar-chart">
+                                    <div class="chart-bar" style="--height: 72%" data-label="T1"><span class="bar-val">72%</span></div>
+                                    <div class="chart-bar" style="--height: 78%" data-label="T2"><span class="bar-val">78%</span></div>
+                                    <div class="chart-bar" style="--height: 81%" data-label="T3"><span class="bar-val">81%</span></div>
+                                    <div class="chart-bar" style="--height: 84%" data-label="T4"><span class="bar-val">84%</span></div>
+                                    <div class="chart-bar-active" style="--height: 90%" data-label="T5"><span class="bar-val">90%</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= COMPETITIVE EXAMS SECTION ================= -->
+        <section id="exams-section" class="content-section">
+            <div class="section-header text-center">
+                <h2>Exams We Specialize In</h2>
+                <p>Unlock structured resources, topic-wise assessments, and comprehensive mock testing interfaces tailored for key national-level competitive assessments.</p>
+            </div>
+            
+            <div class="exams-grid">
+                <!-- Bank Card -->
+                <div class="exam-card">
+                    <div class="exam-card-badge"><i class="fas fa-university"></i></div>
+                    <h3>Bank Exams</h3>
+                    <p class="exam-desc">Prepare for IBPS PO/Clerk, SBI PO/Clerk, and RBI Grade B Officer examinations. Our mock tests match the exact speed, pressure, and section timing constraints of banking prelims and mains.</p>
+                    <ul class="exam-features">
+                        <li><i class="fas fa-check"></i> High Speed Quantitative Aptitude shortcuts</li>
+                        <li><i class="fas fa-check"></i> Complex logical puzzles and syllogisms</li>
+                        <li><i class="fas fa-check"></i> Updated Banking Awareness sessions</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="triggerDropdownHighlight('nav-full-tests')">Take Bank Tests</button>
+                </div>
+
+                <!-- SSC Card -->
+                <div class="exam-card popular">
+                    <div class="popular-ribbon">Most Subscribed</div>
+                    <div class="exam-card-badge"><i class="fas fa-gavel"></i></div>
+                    <h3>SSC Exams</h3>
+                    <p class="exam-desc">Master the SSC CGL, CHSL, and CPO Tier 1 & Tier 2 exam patterns. Our curated study materials ensure complete coverage of Arithmetic, Geometry, General Studies, and English comprehension.</p>
+                    <ul class="exam-features">
+                        <li><i class="fas fa-check"></i> Comprehensive General Studies notes</li>
+                        <li><i class="fas fa-check"></i> Advance Math and Algebra shortcuts</li>
+                        <li><i class="fas fa-check"></i> Typing speed test simulators</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="triggerDropdownHighlight('nav-full-tests')">Take SSC Tests</button>
+                </div>
+
+                <!-- CAT Card -->
+                <div class="exam-card">
+                    <div class="exam-card-badge"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>CAT Exam</h3>
+                    <p class="exam-desc">Aiming for the prestigious Indian Institutes of Management (IIMs)? Build the strategic analytical capabilities needed for Quantitative Aptitude (QA), DILR, and Verbal Ability (VARC).</p>
+                    <ul class="exam-features">
+                        <li><i class="fas fa-check"></i> Complex logical sets & caselets</li>
+                        <li><i class="fas fa-check"></i> Advanced reading comprehension passages</li>
+                        <li><i class="fas fa-check"></i> Accurate percentile estimation tools</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="triggerDropdownHighlight('nav-full-tests')">Take CAT Tests</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= LOGIN SECTION ================= -->
+        <section id="login-section" class="content-section">
+            <div class="login-wrapper">
+                <div class="login-card glass-panel">
+                    <div class="login-header">
+                        <h2>Welcome to <span class="highlight">VR4...</span></h2>
+                        <p>Sign in to access your customized dashboard and resume tests.</p>
+                    </div>
+                    <form id="login-form" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="login-email"><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" id="login-email" required placeholder="e.g. topper@vr4.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password"><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="login-password" required placeholder="••••••••">
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-container">
+                                <input type="checkbox"> Remember Me
+                            </label>
+                            <a href="#" class="forgot-pass">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                    </form>
+                    <div class="login-footer">
+                        <p>Don't have an account? <a href="#" onclick="alert('Account creation is disabled in the preview.')">Register Now</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ACTIVE SIMULATION WORKSPACE (MODALS / OVERLAYS) ================= -->
+        <!-- Simulated Mock Test Interface -->
+        <div id="test-simulator-modal" class="modal-overlay">
+            <div class="test-simulator-container">
+                <div class="simulator-header">
+                    <div class="sim-title-group">
+                        <span class="sim-badge">LIVE TEST</span>
+                        <h3 id="simulating-test-name">Exam Test Title</h3>
+                    </div>
+                    <div class="sim-timer">
+                        <i class="fas fa-hourglass-half"></i> <span id="timer-display">40:00</span>
+                    </div>
+                </div>
+                <div class="simulator-workspace">
+                    <div class="question-panel">
+                        <div class="question-header">
+                            <span>Question 1 of 10</span>
+                            <span>Single Correct Choice (+3 / -1)</span>
+                        </div>
+                        <div class="question-content">
+                            <p id="simulating-question-text">Loading question...</p>
+                        </div>
+                        <div class="options-container" id="simulating-options-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div class="navigation-panel">
+                        <h4 class="nav-title">Questions Palette</h4>
+                        <div class="question-grid">
+                            <button class="q-btn active">1</button>
+                            <button class="q-btn">2</button>
+                            <button class="q-btn">3</button>
+                            <button class="q-btn">4</button>
+                            <button class="q-btn">5</button>
+                            <button class="q-btn">6</button>
+                            <button class="q-btn">7</button>
+                            <button class="q-btn">8</button>
+                            <button class="q-btn">9</button>
+                            <button class="q-btn">10</button>
+                        </div>
+                        <div class="palette-legend">
+                            <span class="legend-item"><span class="legend-color answered"></span> Answered</span>
+                            <span class="legend-item"><span class="legend-color unanswered"></span> Unanswered</span>
+                            <span class="legend-item"><span class="legend-color active"></span> Current</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="simulator-footer">
+                    <button class="btn btn-secondary" onclick="closeTestSimulator()">Quit Test</button>
+                    <div class="footer-right">
+                        <button class="btn btn-outline" id="prev-question-btn" disabled>Previous</button>
+                        <button class="btn btn-primary" id="next-question-btn" onclick="submitSimulatedAnswer()">Save & Next</button>
+                        <button class="btn btn-success" onclick="finishTestSimulator()">Submit Test</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulated Analysis Dashboard Modal -->
+        <div id="analysis-modal" class="modal-overlay">
+            <div class="analysis-container glass-panel">
+                <div class="analysis-header">
+                    <h2><i class="fas fa-chart-line text-primary"></i> Test Analysis: <span id="analysis-test-title">Test Title</span></h2>
+                    <button class="close-btn" onclick="closeAnalysisModal()">&times;</button>
+                </div>
+                <div class="analysis-body">
+                    <!-- Main Score Summary -->
+                    <div class="score-summary-grid">
+                        <div class="score-summary-card">
+                            <span class="summary-label">Your Score</span>
+                            <h3 class="summary-val text-primary" id="analysis-score">76 / 100</h3>
+                        </div>
+                        <div class="score-summary-card">
+                            <span class="summary-label">Accuracy</span>
+                            <h3 class="summary-val text-success" id="analysis-accuracy">85.3%</h3>
+                        </div>
+                        <div class="score-summary-card">
+                            <span class="summary-label">Percentile</span>
+                            <h3 class="summary-val text-warning" id="analysis-percentile">98.42</h3>
+                        </div>
+                        <div class="score-summary-card">
+                            <span class="summary-label">Time Spent</span>
+                            <h3 class="summary-val text-info" id="analysis-time">32m 45s</h3>
+                        </div>
+                    </div>
+
+                    <!-- Subject Wise Performance -->
+                    <div class="analysis-grid-two-column">
+                        <div class="subject-analysis-card">
+                            <h3><i class="fas fa-chart-pie"></i> Sectional Breakup</h3>
+                            <div class="subject-row">
+                                <div class="subject-info">
+                                    <span>Quantitative Ability</span>
+                                    <span>88% Accuracy</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill fill-quant" style="width: 88%"></div></div>
+                            </div>
+                            <div class="subject-row">
+                                <div class="subject-info">
+                                    <span>Data Interpretation & Reasoning</span>
+                                    <span>76% Accuracy</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill fill-reasoning" style="width: 76%"></div></div>
+                            </div>
+                            <div class="subject-row">
+                                <div class="subject-info">
+                                    <span>Verbal & Language Ability</span>
+                                    <span>92% Accuracy</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill fill-verbal" style="width: 92%"></div></div>
+                            </div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div class="insights-card">
+                            <h3><i class="fas fa-lightbulb text-warning"></i> VR4... AI Coach Insights</h3>
+                            <ul class="insights-list">
+                                <li><i class="fas fa-arrow-up text-success"></i> Strong command over arithmetic; your speed was 1.2s faster than average toppers.</li>
+                                <li><i class="fas fa-exclamation-triangle text-warning"></i> Critical error in geometry formulas; review your session worksheets.</li>
+                                <li><i class="fas fa-hourglass-end text-danger"></i> Spent 4.5 minutes on a single puzzle. Remember to skip and flag hard questions!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="analysis-footer">
+                    <button class="btn btn-primary" onclick="closeAnalysisModal()">Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fullscreen Exam Simulator Portal for Bank Test -->
+        <div id="fullscreen-exam-portal" class="exam-portal-overlay-container">
+            <!-- Header: Timer, Section navigation tabs -->
+            <div class="exam-portal-header">
+                <div class="exam-title-badge">
+                    <i class="fas fa-university text-primary"></i> <span id="full-exam-title">Bank Exam Prelims Full-Length Test</span>
+                </div>
+                <div class="section-navigation-tabs">
+                    <button class="section-tab active" id="tab-english" onclick="selectExamSection('English Language')">English Language (Q1-30)</button>
+                    <button class="section-tab" id="tab-quant" onclick="selectExamSection('Quantitative Aptitude')">Quantitative Aptitude (Q31-65)</button>
+                    <button class="section-tab" id="tab-reasoning" onclick="selectExamSection('Reasoning Ability')">Reasoning Ability (Q66-100)</button>
+                </div>
+                <div class="exam-timer-block">
+                    <i class="fas fa-hourglass-half"></i> <span id="full-timer-display">60:00</span>
+                </div>
+            </div>
+
+            <!-- Workspace: Left workspace (Question content), Right sidebar (question palette) -->
+            <div class="exam-portal-workspace">
+                <div class="exam-question-viewport">
+                    <div class="viewport-header">
+                        <span id="exam-viewport-question-num" class="text-primary font-bold">Question 1</span>
+                        <span class="marks-scheme font-semibold">Marks: <span class="text-success">+1.0</span> | Negative: <span class="text-danger">-0.25</span></span>
+                    </div>
+                    <div class="viewport-scroll-area">
+                        <div class="passage-container" id="exam-passage-box" style="display:none;">
+                            <div class="passage-header">Reading Comprehension Passage</div>
+                            <div class="passage-content" id="exam-passage-text"></div>
+                        </div>
+                        <div class="question-body">
+                            <p id="exam-question-text">Question content goes here...</p>
+                        </div>
+                        <div class="options-layout" id="exam-options-layout">
+                            <!-- Options go here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exam-sidebar-viewport">
+                    <div class="student-profile">
+                        <div class="student-icon"><i class="fas fa-user-graduate"></i></div>
+                        <div class="student-info-text">
+                            <span class="student-name">Mock Aspirant</span>
+                            <span class="student-tag">VR4 Prelims Mock Portal</span>
+                        </div>
+                    </div>
+                    
+                    <div class="palette-group-header">Question Palette</div>
+                    <div class="palette-scroll-container">
+                        <div class="palette-section-subhead">English Language (1-30)</div>
+                        <div class="palette-grid" id="palette-grid-english"></div>
+                        <div class="palette-section-subhead">Quantitative Aptitude (31-65)</div>
+                        <div class="palette-grid" id="palette-grid-quant"></div>
+                        <div class="palette-section-subhead">Reasoning Ability (66-100)</div>
+                        <div class="palette-grid" id="palette-grid-reasoning"></div>
+                    </div>
+                    
+                    <div class="palette-legend-block">
+                        <div class="legend-row">
+                            <span class="legend-badge answered">0</span><span>Answered</span>
+                            <span class="legend-badge unanswered">0</span><span>Not Answered</span>
+                        </div>
+                        <div class="legend-row">
+                            <span class="legend-badge not-visited">100</span><span>Not Visited</span>
+                            <span class="legend-badge active">0</span><span>Current</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer: Navigation buttons & submit -->
+            <div class="exam-portal-footer">
+                <button class="btn btn-secondary" onclick="quitExamTest()"><i class="fas fa-sign-out-alt"></i> Quit Test</button>
+                <div class="footer-center-group">
+                    <button class="btn btn-outline" id="exam-btn-prev" onclick="goToPrevExamQuestion()"><i class="fas fa-chevron-left"></i> Previous</button>
+                    <button class="btn btn-outline" id="exam-btn-clear" onclick="clearSelectedResponse()">Clear Response</button>
+                    <button class="btn btn-primary" id="exam-btn-next" onclick="goToNextExamQuestion()">Save & Next <i class="fas fa-chevron-right"></i></button>
+                </div>
+                <button class="btn btn-success" onclick="confirmSubmitExam()"><i class="fas fa-check-double"></i> Submit Test</button>
+            </div>
+        </div>
+
+        <!-- Result Review Dashboard Overlay -->
+        <div id="exam-result-review-portal" class="result-portal-overlay-container">
+            <div class="result-portal-header">
+                <div class="result-title">
+                    <i class="fas fa-chart-bar text-primary"></i> <span>Mock Test Performance Report</span>
+                </div>
+                <div class="result-header-actions">
+                    <button class="btn btn-primary" onclick="closeResultReviewPortal()"><i class="fas fa-home"></i> Back to Home</button>
+                </div>
+            </div>
+            
+            <div class="result-stats-bar">
+                <div class="stat-card">
+                    <span class="stat-lbl">Final Score</span>
+                    <span class="stat-val text-primary" id="res-val-score">0 / 100</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-lbl">Accuracy</span>
+                    <span class="stat-val text-success" id="res-val-accuracy">0%</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-lbl">Correct Answers</span>
+                    <span class="stat-val text-success" id="res-val-correct">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-lbl">Wrong Answers</span>
+                    <span class="stat-val text-danger" id="res-val-wrong">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-lbl">Unattempted</span>
+                    <span class="stat-val text-warning" id="res-val-unattempted">0</span>
+                </div>
+            </div>
+
+            <div class="result-portal-workspace">
+                <div class="review-sidebar">
+                    <h3 class="review-sidebar-title">Question Navigator</h3>
+                    <div class="review-sidebar-scroll">
+                        <div class="review-sec-header">English Language (Q1-30)</div>
+                        <div class="review-nav-grid" id="review-nav-grid-english"></div>
+                        <div class="review-sec-header">Quantitative Aptitude (Q31-65)</div>
+                        <div class="review-nav-grid" id="review-nav-grid-quant"></div>
+                        <div class="review-sec-header">Reasoning Ability (Q66-100)</div>
+                        <div class="review-nav-grid" id="review-nav-grid-reasoning"></div>
+                    </div>
+                </div>
+                <div class="review-question-viewport">
+                    <div class="review-viewport-header">
+                        <span id="review-question-num" class="text-primary font-bold">Reviewing Question 1</span>
+                        <span id="review-question-status-badge" class="review-badge">Correct</span>
+                    </div>
+                    <div class="review-viewport-body">
+                        <div class="passage-container" id="review-passage-box" style="display:none;">
+                            <div class="passage-header">Reading Comprehension Passage</div>
+                            <div class="passage-content" id="review-passage-text"></div>
+                        </div>
+                        <div class="review-question-text" id="review-question-text">
+                            Question text...
+                        </div>
+                        <div class="review-options-layout" id="review-options-layout">
+                            <!-- Populated with correct highlighted in green, wrong in red -->
+                        </div>
+                        <div class="review-solution-explanation" id="review-explanation-box">
+                            <span class="expl-title"><i class="fas fa-lightbulb text-warning"></i> Correction Detail</span>
+                            <p id="review-explanation-text">Explanation content...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 VR4... Online Coaching Institution. All rights reserved.</p>
+        <p class="tagline">Voluntary Recognition 4 Your Carrier</p>
+    </footer>
+
+    <!-- App Logic script -->
+    <script src="app.js"></script>
+</body>
+</html>
